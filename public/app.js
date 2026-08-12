@@ -1,4 +1,4 @@
-  const API = "/api";
+const API = "/api";
 
 // ============================================
 // GLOBAL STATE
@@ -27,7 +27,7 @@ function message(element, text, success = false) {
     element.style.color = success ? "#53e6a5" : "#ff7185";
 }
 
-// Safe event listener wrapper to prevent null element crashes
+// Safe event listener wrapper
 function on(id, event, handler) {
     const el = $(id);
     if (el) {
@@ -36,15 +36,16 @@ function on(id, event, handler) {
 }
 
 // ============================================
-// AUTH UI CONTROLLER (LOGIN / LOGOUT VISIBILITY)
+// DYNAMIC AUTH UI CONTROLLER (LOGIN / LOGOUT TOGGLE)
 // ============================================
 function updateAuthUI() {
-    const logoutBtn = $("logoutButton");
-    if (logoutBtn) {
+    const authBtn = $("logoutButton") || $("authNavButton");
+    if (authBtn) {
+        show(authBtn);
         if (currentUser) {
-            show(logoutBtn);
+            authBtn.textContent = "Logout";
         } else {
-            hide(logoutBtn);
+            authBtn.textContent = "Login";
         }
     }
 }
@@ -352,9 +353,7 @@ async function loadItems(search = "") {
             </div>
         `;
     }
-}
-
-// ============================================
+}// ============================================
 // RENDER ITEMS
 // ============================================
 function renderItems(items) {
@@ -452,21 +451,30 @@ async function loadProfile() {
 }
 
 // ============================================
-// LOGOUT
+// DYNAMIC AUTH BUTTON LISTENER (LOGIN / LOGOUT)
 // ============================================
-on("logoutButton", "click", async () => {
-    try {
-        await apiRequest("/auth/logout", { method: "POST" });
-    } catch {
-        // Continue with local logout
+const handleAuthClick = async () => {
+    if (currentUser) {
+        // Handle Logout
+        try {
+            await apiRequest("/auth/logout", { method: "POST" });
+        } catch {
+            // Continue with local logout
+        }
+
+        currentUser = null;
+        updateAuthUI();
+        showLogin();
+
+        if ($("loginForm")) $("loginForm").reset();
+    } else {
+        // Navigate back to Login Page
+        showLogin();
     }
+};
 
-    currentUser = null;
-    updateAuthUI();
-    showLogin();
-
-    if ($("loginForm")) $("loginForm").reset();
-});
+on("logoutButton", "click", handleAuthClick);
+on("authNavButton", "click", handleAuthClick);
 
 // ============================================
 // NOTIFICATIONS
@@ -517,4 +525,4 @@ function escapeHtml(value) {
 const dateInput = $("itemDate");
 if (dateInput) {
     dateInput.value = new Date().toISOString().split("T")[0];
-} 
+}

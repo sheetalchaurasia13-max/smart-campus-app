@@ -19,6 +19,20 @@
   "notifications": [],
   "auditLogs": [
     {
+      "id": "audit_f59a79b7d02a",
+      "actorId": "user_46b0f6cfa4d8",
+      "action": "LOGIN",
+      "details": "User logged into the application.",
+      "createdAt": "2026-08-12T09:04:23.522Z"
+    },
+    {
+      "id": "audit_1a153cd9ab08",
+      "actorId": "user_46b0f6cfa4d8",
+      "action": "LOGOUT",
+      "details": "User logged out.",
+      "createdAt": "2026-08-12T05:10:44.944Z"
+    },
+    {
       "id": "audit_9e82ac0aaa23",
       "actorId": "user_46b0f6cfa4d8",
       "action": "LOGIN",
