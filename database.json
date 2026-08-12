@@ -1,0 +1,36 @@
+{
+  "users": [
+    {
+      "id": "user_46b0f6cfa4d8",
+      "name": "Sheetal Chaurasia",
+      "collegeId": "2503201001069",
+      "email": "sheetalchaurasia10@gmail.com",
+      "department": "CSE",
+      "year": "2",
+      "phone": "08470925921",
+      "passwordHash": "$2a$10$DT/ZIoKs.2VoZuvSlxJyQuoN7bRZjP3dunMiZuMDEAFQDGC471zfC",
+      "role": "student",
+      "verificationStatus": "pending",
+      "createdAt": "2026-08-12T04:34:10.243Z"
+    }
+  ],
+  "items": [],
+  "claims": [],
+  "notifications": [],
+  "auditLogs": [
+    {
+      "id": "audit_9e82ac0aaa23",
+      "actorId": "user_46b0f6cfa4d8",
+      "action": "LOGIN",
+      "details": "User logged into the application.",
+      "createdAt": "2026-08-12T04:46:38.496Z"
+    },
+    {
+      "id": "audit_520160e90441",
+      "actorId": "user_46b0f6cfa4d8",
+      "action": "LOGOUT",
+      "details": "User logged out.",
+      "createdAt": "2026-08-12T04:34:41.266Z"
+    }
+  ]
+}

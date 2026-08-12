@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>
+        Smart Campus — Lost & Found
+    </title>
+
+    <link rel="stylesheet" href="/style.css" >
+
+</head>
+
+<body>
+
+    <!-- ================================= -->
+    <!-- SPLASH SCREEN -->
+    <!-- ================================= -->
+
+    <section
+        id="splash"
+        class="splash"
+    >
+
+        <div class="splash-orbit"></div>
+
+        <div class="logo-mark">
+            SC
+        </div>
+
+        <h1>
+            Smart Campus
+        </h1>
+
+        <p>
+            Lost & Found Hub
+        </p>
+
+        <div class="loading-line">
+            <span></span>
+        </div>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- APPLICATION -->
+    <!-- ================================= -->
+
+    <main
+        id="app"
+        class="app hidden"
+    >
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div class="brand">
+
+                <div class="brand-logo">
+                    SC
+                </div>
+
+                <div>
+                    <h2>
+                        Smart Campus
+                    </h2>
+
+                    <span>
+                        Lost & Found
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    id="notificationButton"
+                    class="icon-button"
+                    type="button"
+                >
+                    🔔
+                </button>
+
+                <button
+                    id="logoutButton"
+                    class="logout-button"
+                    type="button"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================================= -->
+        <!-- LOGIN SCREEN -->
+        <!-- ================================= -->
+
+        <section
+            id="loginPage"
+            class="page login-page"
+        >
+
+            <div class="login-card">
+
+                <div class="login-logo">
+                    SC
+                </div>
+
+                <p class="eyebrow">
+                    SMART CAMPUS
+                </p>
+
+                <h1>
+                    Welcome back
+                </h1>
+
+                <p class="muted">
+                    Sign in to manage your lost
+                    and found items.
+                </p>
+
+
+                <form id="loginForm">
+
+                    <label>
+                        College Email
+                    </label>
+
+                    <input
+                        id="loginEmail"
+                        type="email"
+                        placeholder="student@college.edu"
+                        required
+                    >
+
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input
+                        id="loginPassword"
+                        type="password"
+                        placeholder="Enter password"
+                        required
+                    >
+
+
+                    <button
+                        class="primary-button"
+                        type="submit"
+                    >
+                        Sign In
+                    </button>
+
+                </form>
+
+
+                <p class="switch-text">
+
+                    Don't have an account?
+
+                    <button
+                        id="showRegister"
+                        class="text-button"
+                        type="button"
+                    >
+                        Create account
+                    </button>
+
+                </p>
+
+                <div
+                    id="loginMessage"
+                    class="message"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- REGISTER SCREEN -->
+        <!-- ================================= -->
+
+        <section
+            id="registerPage"
+            class="page login-page hidden"
+        >
+
+            <div class="login-card register-card">
+
+                <div class="login-logo">
+                    SC
+                </div>
+
+                <p class="eyebrow">
+                    SMART CAMPUS
+                </p>
+
+                <h1>
+                    Create account
+                </h1>
+
+                <p class="muted">
+                    Register with your college details.
+                </p>
+
+
+                <form id="registerForm">
+
+                    <label>
+                        Full Name
+                    </label>
+
+                    <input
+                        id="registerName"
+                        type="text"
+                        placeholder="Your full name"
+                        required
+                    >
+
+
+                    <label>
+                        College ID
+                    </label>
+
+                    <input
+                        id="registerCollegeId"
+                        type="text"
+                        placeholder="Your college ID"
+                        required
+                    >
+
+
+                    <label>
+                        College Email
+                    </label>
+
+                    <input
+                        id="registerEmail"
+                        type="email"
+                        placeholder="student@college.edu"
+                        required
+                    >
+
+
+                    <div class="two-columns">
+
+                        <div>
+
+                            <label>
+                                Department
+                            </label>
+
+                            <input
+                                id="registerDepartment"
+                                type="text"
+                                placeholder="CSE"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Year
+                            </label>
+
+                            <select
+                                id="registerYear"
+                                required
+                            >
+
+                                <option value="">
+                                    Select
+                                </option>
+
+                                <option value="1">
+                                    1st Year
+                                </option>
+
+                                <option value="2">
+                                    2nd Year
+                                </option>
+
+                                <option value="3">
+                                    3rd Year
+                                </option>
+
+                                <option value="4">
+                                    4th Year
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <label>
+                        Phone
+                    </label>
+
+                    <input
+                        id="registerPhone"
+                        type="tel"
+                        placeholder="Phone number"
+                    >
+
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input
+                        id="registerPassword"
+                        type="password"
+                        placeholder="Create password"
+                        required
+                    >
+
+
+                    <button
+                        class="primary-button"
+                        type="submit"
+                    >
+                        Create Account
+                    </button>
+
+                </form>
+
+
+                <p class="switch-text">
+
+                    Already registered?
+
+                    <button
+                        id="showLogin"
+                        class="text-button"
+                        type="button"
+                    >
+                        Sign in
+                    </button>
+
+                </p>
+
+
+                <div
+                    id="registerMessage"
+                    class="message"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- HOME DASHBOARD -->
+        <!-- ================================= -->
+
+        <section
+            id="homePage"
+            class="page hidden"
+        >
+
+            <div class="hero">
+
+                <div>
+
+                    <p class="eyebrow">
+                        SMART CAMPUS HUB
+                    </p>
+
+                    <h1>
+                        Find what you lost.
+                        <br>
+                        Return what you found.
+                    </h1>
+
+                    <p>
+                        A secure campus network
+                        connecting students with
+                        lost and found belongings.
+                    </p>
+
+                </div>
+
+
+                <div class="hero-orb">
+
+                    <div class="orb orb-one"></div>
+                    <div class="orb orb-two"></div>
+                    <div class="orb orb-three"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTION CARDS -->
+
+            <div class="action-grid">
+
+                <button
+                    class="action-card lost"
+                    id="reportLostButton"
+                    type="button"
+                >
+
+                    <span class="action-icon">
+                        🔍
+                    </span>
+
+                    <strong>
+                        I Lost Something
+                    </strong>
+
+                    <small>
+                        Report a lost item
+                    </small>
+
+                </button>
+
+
+                <button
+                    class="action-card found"
+                    id="reportFoundButton"
+                    type="button"
+                >
+
+                    <span class="action-icon">
+                        ✨
+                    </span>
+
+                    <strong>
+                        I Found Something
+                    </strong>
+
+                    <small>
+                        Help return an item
+                    </small>
+
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="section-card">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            DISCOVER
+                        </p>
+
+                        <h2>
+                            Search campus items
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="search-row">
+
+                    <input
+                        id="searchInput"
+                        type="search"
+                        placeholder="Search laptop, wallet, ID card..."
+                    >
+
+                    <button
+                        id="searchButton"
+                        class="primary-button"
+                        type="button"
+                    >
+                        Search
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ITEMS -->
+
+            <div class="section-card">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            CAMPUS ACTIVITY
+                        </p>
+
+                        <h2>
+                            Recent reports
+                        </h2>
+
+                    </div>
+
+                    <button
+                        id="refreshItems"
+                        class="small-button"
+                        type="button"
+                    >
+                        Refresh
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="itemsList"
+                    class="items-list"
+                >
+
+                    <div class="empty-state">
+
+                        <div>
+                            📦
+                        </div>
+
+                        <p>
+                            No reports yet.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- REPORT ITEM -->
+        <!-- ================================= -->
+
+        <section
+            id="reportPage"
+            class="page hidden"
+        >
+
+            <div class="page-heading">
+
+                <button
+                    id="backHome"
+                    class="small-button"
+                    type="button"
+                >
+                    ← Back
+                </button>
+
+                <p class="eyebrow">
+                    REPORT
+                </p>
+
+                <h1 id="reportTitle">
+                    Report an item
+                </h1>
+
+                <p>
+                    Provide accurate details so
+                    the campus community can help.
+                </p>
+
+            </div>
+
+
+            <div class="form-card">
+
+                <form id="reportForm">
+
+                    <input
+                        id="reportType"
+                        type="hidden"
+                        value="lost"
+                    >
+
+
+                    <label>
+                        Item Name
+                    </label>
+
+                    <input
+                        id="itemTitle"
+                        type="text"
+                        placeholder="e.g. Black HP Laptop"
+                        required
+                    >
+
+
+                    <label>
+                        Category
+                    </label>
+
+                    <select
+                        id="itemCategory"
+                        required
+                    >
+
+                        <option value="">
+                            Select category
+                        </option>
+
+                        <option value="electronics">
+                            Electronics
+                        </option>
+
+                        <option value="documents">
+                            Documents / ID
+                        </option>
+
+                        <option value="wallet">
+                            Wallet / Money
+                        </option>
+
+                        <option value="keys">
+                            Keys
+                        </option>
+
+                        <option value="bag">
+                            Bag
+                        </option>
+
+                        <option value="clothing">
+                            Clothing
+                        </option>
+
+                        <option value="other">
+                            Other
+                        </option>
+
+                    </select>
+
+
+                    <label>
+                        Description
+                    </label>
+
+                    <textarea
+                        id="itemDescription"
+                        placeholder="Describe the item, identifying marks, stickers, etc."
+                        required
+                    ></textarea>
+
+
+                    <div class="two-columns">
+
+                        <div>
+
+                            <label>
+                                Location
+                            </label>
+
+                            <input
+                                id="itemLocation"
+                                type="text"
+                                placeholder="Library, Block A..."
+                                required
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Date
+                            </label>
+
+                            <input
+                                id="itemDate"
+                                type="date"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="two-columns">
+
+                        <div>
+
+                            <label>
+                                Color
+                            </label>
+
+                            <input
+                                id="itemColor"
+                                type="text"
+                                placeholder="Black"
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Brand
+                            </label>
+
+                            <input
+                                id="itemBrand"
+                                type="text"
+                                placeholder="HP, Apple..."
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="primary-button"
+                        type="submit"
+                    >
+                        Submit Report
+                    </button>
+
+                </form>
+
+
+                <div
+                    id="reportMessage"
+                    class="message"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- PROFILE -->
+        <!-- ================================= -->
+
+        <section
+            id="profilePage"
+            class="page hidden"
+        >
+
+            <div class="page-heading">
+
+                <p class="eyebrow">
+                    ACCOUNT
+                </p>
+
+                <h1>
+                    My Profile
+                </h1>
+
+            </div>
+
+
+            <div
+                id="profileCard"
+                class="profile-card"
+            >
+
+                Loading profile...
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- BOTTOM NAVIGATION -->
+        <!-- ================================= -->
+
+        <nav class="bottom-nav">
+
+            <button
+                class="nav-item active"
+                data-page="homePage"
+                type="button"
+            >
+                <span>⌂</span>
+                Home
+            </button>
+
+            <button
+                class="nav-item"
+                data-page="reportPage"
+                type="button"
+            >
+                <span>＋</span>
+                Report
+            </button>
+
+            <button
+                class="nav-item"
+                data-page="profilePage"
+                type="button"
+            >
+                <span>◉</span>
+                Profile
+            </button>
+
+        </nav>
+
+    </main>
+
+
+    <!-- ================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ================================= -->
+
+    <script src="/app.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const splash = document.getElementById("splash");
+    const app = document.getElementById("app");
+    const video = splash ? splash.querySelector("video") : null;
+
+    function showApp() {
+        if (splash) {
+            splash.style.display = "none";
+        }
+
+        if (app) {
+            app.classList.remove("hidden");
+            app.style.display = "block";
+            app.style.visibility = "visible";
+            app.style.opacity = "1";
+        }
+    }
+
+    if (video) {
+        video.addEventListener("ended", showApp);
+
+        video.addEventListener("error", function () {
+            showApp();
+        });
+    }
+
+    // Safety fallback: never leave the user stuck on the splash screen.
+    setTimeout(showApp, 5000);
+});
+</script>
+
+</body>
+</html>
+
+</body>
+
+</html>
