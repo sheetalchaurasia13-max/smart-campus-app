@@ -1870,3 +1870,125 @@ header, .top-bar, .app-header {
         padding: 10px !important;
     }
 }
+/* ============================================
+   MOBILE RESPONSIVE & LAYOUT OVERFLOW FIXES
+   ============================================ */
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #0b1329;
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* App container with enough bottom padding so content never gets covered by bottom nav */
+#app {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    padding-bottom: 120px !important; /* Critical: Leaves space above bottom nav */
+    min-height: 100vh;
+}
+
+/* Ensure all page containers allow full scrolling */
+.page {
+    width: 100%;
+    display: block;
+    padding-bottom: 40px;
+}
+
+.page.hidden {
+    display: none !important;
+}
+
+/* Header styling */
+header, .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    margin-bottom: 16px;
+}
+
+/* Form controls & inputs */
+input, select, textarea {
+    width: 100%;
+    background-color: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 15px !important;
+    margin-top: 6px;
+    margin-bottom: 14px;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #38bdf8;
+}
+
+/* Primary buttons (Sign In, Create Account, Submit Report) */
+button, .btn {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+/* Ensure Submit Report button is fully visible with clear spacing */
+form button[type="submit"], #reportForm button {
+    margin-top: 10px;
+    margin-bottom: 30px !important;
+    background: linear-gradient(135deg, #0284c7, #06b6d4);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(6, 182, 212, 0.3);
+}
+
+/* Fixed Bottom Navigation Bar */
+.bottom-nav, nav {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 100% !important;
+    max-width: 480px !important;
+    height: 65px !important;
+    background: rgba(15, 23, 42, 0.95) !important;
+    backdrop-filter: blur(12px) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    display: flex !important;
+    justify-content: space-around !important;
+    align-items: center !important;
+    z-index: 1000 !important;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #64748b;
+    cursor: pointer;
+    flex: 1;
+}
+
+.nav-item.active {
+    color: #38bdf8;
+}
